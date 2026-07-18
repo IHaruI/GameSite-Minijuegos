@@ -1,0 +1,306 @@
+/*=========================
+        CONTENEDOR
+=========================*/
+
+.registro-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/*=========================
+        ENCABEZADO
+=========================*/
+
+.header {
+  text-align: center;
+}
+
+.header h2 {
+  margin: 0 0 12px;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.descripcion {
+  margin: 0;
+  color: #cfcfcf;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+/*=========================
+          TARJETA
+=========================*/
+
+.registro-card {
+  padding: 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/*=========================
+          CAMPOS
+=========================*/
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.campo label {
+  margin-bottom: 8px;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+}
+
+.campo input {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.25s;
+}
+
+.campo input::placeholder {
+  color: #9ca3af;
+}
+
+.campo input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+}
+
+.is-invalid {
+  border-color: #ef4444 !important;
+}
+
+/*=========================
+          ERROR
+=========================*/
+
+.error {
+  margin-top: 6px;
+  color: #ef4444;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+}
+
+/*=========================
+          BOTON
+=========================*/
+
+.registro-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #22c55e;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.registro-btn:hover {
+  background: #16a34a;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(34, 197, 94, 0.35);
+}
+
+/*=========================
+          LOGIN
+=========================*/
+
+.login-link {
+  margin-top: 24px;
+  text-align: center;
+  color: #d4d4d4;
+  font-family: "Poppins", sans-serif;
+}
+
+.login-link a {
+  color: #60a5fa;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/*=========================
+          ALERTA
+=========================*/
+
+.alerta {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/*=========================
+          1024px
+=========================*/
+
+@media (max-width: 1024px) {
+  .registro-container {
+    max-width: 460px;
+    padding: 18px;
+    gap: 26px;
+  }
+
+  .registro-card {
+    padding: 28px;
+  }
+
+  .header h2 {
+    font-size: 1.9rem;
+  }
+
+  .descripcion {
+    font-size: 0.96rem;
+  }
+
+  .campo input {
+    padding: 13px 15px;
+  }
+
+  .registro-btn {
+    padding: 14px;
+  }
+}
+
+/*=========================
+          768px
+=========================*/
+
+@media (max-width: 768px) {
+  .registro-container {
+    width: min(92%, 460px);
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .registro-card {
+    padding: 24px;
+  }
+
+  .header h2 {
+    font-size: 1.75rem;
+  }
+
+  .descripcion {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .campo {
+    margin-bottom: 20px;
+  }
+
+  .campo label {
+    font-size: 0.95rem;
+  }
+
+  .campo input {
+    padding: 13px 14px;
+    font-size: 0.95rem;
+  }
+
+  .registro-btn {
+    padding: 14px;
+    font-size: 0.95rem;
+  }
+
+  .login-link {
+    font-size: 0.95rem;
+  }
+
+  .alerta {
+    font-size: 0.92rem;
+  }
+}
+
+/*=========================
+          480px
+=========================*/
+
+@media (max-width: 480px) {
+  .registro-container {
+    width: 94%;
+    padding: 12px;
+    gap: 20px;
+  }
+
+  .registro-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .header h2 {
+    font-size: 1.55rem;
+  }
+
+  .descripcion {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .campo {
+    margin-bottom: 18px;
+  }
+
+  .campo label {
+    font-size: 0.9rem;
+  }
+
+  .campo input {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    border-radius: 10px;
+  }
+
+  .error {
+    font-size: 0.82rem;
+  }
+
+  .registro-btn {
+    padding: 13px;
+    font-size: 0.92rem;
+    border-radius: 12px;
+  }
+
+  .login-link {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .alerta {
+    padding: 12px;
+    font-size: 0.88rem;
+  }
+}

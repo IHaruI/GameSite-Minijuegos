@@ -1,0 +1,77 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/*=========================================
+              RESET GLOBAL
+=========================================*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/*=========================================
+            ESTILOS GLOBALES
+=========================================*/
+
+body {
+  font-family: "Poppins", sans-serif;
+  background:
+    radial-gradient(circle at top, #243b55 0%, transparent 45%),
+    linear-gradient(180deg, #0b1220 0%, #111827 45%, #1f2937 100%);
+  color: white;
+  overflow-x: clip;
+  position: relative;
+}
+
+/*=========================================
+          FONDO ANIMADO
+=========================================*/
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/*=========================================
+            ANIMACIONES
+=========================================*/
+
+@keyframes particulas {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-250px);
+  }
+}
+
+/*=========================
+          1024px
+=========================*/
+
+@media (max-width: 1024px) {
+}
+
+/*=========================
+          768px
+=========================*/
+
+@media (max-width: 768px) {
+}
+
+/*=========================
+          480px
+=========================*/
+
+@media (max-width: 480px) {
+}

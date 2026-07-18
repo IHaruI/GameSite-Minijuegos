@@ -1,0 +1,50 @@
+<div class="juego-preguntados">
+  <!-- ENCABEZADO -->
+
+  <div class="header">
+    <h2>Preguntados</h2>
+
+    <p class="descripcion">
+      Respondé correctamente todas las preguntas para conseguir el mejor
+      puntaje.
+    </p>
+  </div>
+
+  <!-- CARGANDO -->
+
+  <div class="loader" *ngIf="cargando">Cargando pregunta...</div>
+
+  <!-- PREGUNTA -->
+
+  <div class="pregunta-container" *ngIf="!cargando && preguntaActual">
+    <div class="contador">
+      Pregunta {{ indicePregunta + 1 }} de {{ preguntas.length }}
+    </div>
+
+    <h3 class="pregunta">
+      {{ preguntaActual.question }}
+    </h3>
+
+    <div class="opciones">
+      <button
+        *ngFor="let opcion of opciones"
+        class="opcion-btn"
+        (click)="seleccionarRespuesta(opcion)"
+      >
+        {{ opcion }}
+      </button>
+    </div>
+
+    <p class="resultado" *ngIf="resultado">
+      {{ resultado }}
+    </p>
+  </div>
+
+  <!-- FINAL -->
+
+  <div class="final" *ngIf="!cargando && !preguntaActual && indicePregunta > 0">
+    <h2>¡Completaste todas las preguntas!</h2>
+
+    <p>Gracias por jugar.</p>
+  </div>
+</div>

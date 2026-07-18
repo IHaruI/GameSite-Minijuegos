@@ -1,0 +1,60 @@
+<div class="juego-ahorcado">
+  <!-- ENCABEZADO -->
+
+  <div class="header">
+    <h2>Juego del Ahorcado</h2>
+
+    <p class="descripcion">
+      Descubrí la palabra antes de quedarte sin intentos.
+    </p>
+  </div>
+
+  <!-- ESTADÍSTICAS -->
+
+  <div class="stats">
+    <div class="stat-card">
+      <span class="label">Intentos</span>
+      <span class="value">{{ intentos }}</span>
+    </div>
+
+    <div class="stat-card">
+      <span class="label">Puntuación</span>
+      <span class="value">{{ puntuacion }}</span>
+    </div>
+  </div>
+
+  <!-- PALABRA -->
+
+  <div class="word-display">
+    <span *ngFor="let letra of palabraMostrada" class="letra">
+      {{ letra }}
+    </span>
+  </div>
+
+  <!-- TECLADO -->
+
+  <div class="keyboard" *ngIf="!juegoTerminado">
+    <button
+      *ngFor="let letra of alfabeto"
+      class="tecla"
+      (click)="adivinarLetra(letra)"
+      [disabled]="
+        palabraMostrada.includes(letra) || letrasIncorrectas.includes(letra)
+      "
+    >
+      {{ letra }}
+    </button>
+  </div>
+
+  <!-- RESULTADO -->
+
+  <div *ngIf="juegoTerminado" class="resultado">
+    <p class="message">
+      {{ mensajeDelJuego }}
+    </p>
+
+    <button class="reiniciar-btn" (click)="reiniciarJuego()">
+      Jugar nuevamente
+    </button>
+  </div>
+</div>

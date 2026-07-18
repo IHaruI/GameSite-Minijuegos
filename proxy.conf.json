@@ -1,0 +1,10 @@
+{
+  "/preguntas": {
+    "target": "https://juniorfontenele.github.io/perguntados/api",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/preguntas": "/preguntas"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+<div class="chat-container">
+  <div class="messages" #messagesContainer (scroll)="onScroll()">
+    <div
+      *ngFor="let mensaje of mensajes$ | async"
+      class="message-container"
+      [class.mine]="mensaje.user === usuarioActual"
+    >
+      <div class="message">
+        <div class="message-header">
+          <span class="message-user">
+            {{ mensaje.user }}
+          </span>
+
+          <span class="message-timestamp">
+            {{ mensaje.timestamp.toDate() | date: "shortTime" }}
+          </span>
+        </div>
+
+        <div class="message-content">
+          {{ mensaje.message }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button
+    *ngIf="mostrarBotonBajar"
+    class="scroll-bottom-btn"
+    (click)="bajarAlFinal()"
+    aria-label="Ir al último mensaje"
+  >
+    <span>⌄</span>
+  </button>
+
+  <div class="new-message-container">
+    <input
+      class="new-message-input"
+      [(ngModel)]="nuevoMensaje"
+      placeholder="Escribí un mensaje..."
+      (keydown.enter)="enviarMensaje()"
+    />
+
+    <button class="send-button" (click)="enviarMensaje()">Enviar</button>
+  </div>
+</div>

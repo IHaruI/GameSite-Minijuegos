@@ -1,0 +1,60 @@
+<div class="memoria-container">
+  <div class="header">
+    <h2>Memoria de Números</h2>
+
+    <p class="descripcion">
+      Memoriza la secuencia y escribila correctamente para sumar puntos.
+    </p>
+  </div>
+
+  <button
+    class="generar-btn"
+    (click)="generarSecuencia()"
+    [disabled]="bloquearGenerar"
+  >
+    <ng-container *ngIf="!mostrarSecuencia"> Generar secuencia </ng-container>
+    <ng-container *ngIf="mostrarSecuencia">
+      Memorizar... {{ contador }}
+    </ng-container>
+  </button>
+
+  <!-- PANEL DEL JUEGO -->
+
+  <div class="game-panel">
+    <div class="secuencia">
+      <span *ngIf="mostrarSecuencia">
+        {{ secuencia.join(" ") }}
+      </span>
+    </div>
+
+    <div
+      class="input-panel"
+      [style.visibility]="
+        !mostrarSecuencia && secuencia.length > 0 ? 'visible' : 'hidden'
+      "
+    >
+      <label for="input-secuencia"> Escribí la secuencia </label>
+
+      <input
+        id="input-secuencia"
+        class="input-secuencia"
+        type="text"
+        [(ngModel)]="jugadorInput"
+        placeholder="Ej: 48291"
+      />
+
+      <button class="verificar-btn" (click)="verificarSecuencia()">
+        Verificar
+      </button>
+    </div>
+  </div>
+
+  <div class="score">
+    <span>Aciertos</span>
+    <strong>{{ aciertos }}</strong>
+  </div>
+
+  <p class="mensaje">
+    {{ mensaje || " " }}
+  </p>
+</div>

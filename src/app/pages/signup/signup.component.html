@@ -1,0 +1,122 @@
+<div class="registro-container">
+  <!-- ENCABEZADO -->
+
+  <div class="header">
+    <h2>Crear cuenta</h2>
+
+    <p class="descripcion">
+      Registrate para guardar tus puntajes y participar de todas las funciones
+      de la aplicación.
+    </p>
+  </div>
+
+  <!-- TARJETA -->
+
+  <div class="registro-card">
+    <form (ngSubmit)="registrar()" #formularioRegistro="ngForm">
+      <!-- NOMBRE -->
+
+      <div class="campo">
+        <label>Nombre de usuario</label>
+
+        <input
+          type="text"
+          required
+          [(ngModel)]="nombreUsuario"
+          name="nombreUsuario"
+          #nombreInput="ngModel"
+          placeholder="Ingresá un nombre"
+          [ngClass]="{
+            'is-invalid':
+              nombreInput.invalid && (nombreInput.dirty || nombreInput.touched),
+          }"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            nombreInput.invalid && (nombreInput.dirty || nombreInput.touched)
+          "
+        >
+          El nombre es obligatorio.
+        </small>
+      </div>
+
+      <!-- CORREO -->
+
+      <div class="campo">
+        <label>Correo electrónico</label>
+
+        <input
+          type="email"
+          required
+          [(ngModel)]="correoElectronico"
+          name="correoElectronico"
+          #correoInput="ngModel"
+          placeholder="ejemplo@gmail.com"
+          [ngClass]="{
+            'is-invalid':
+              correoInput.invalid && (correoInput.dirty || correoInput.touched),
+          }"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            correoInput.invalid && (correoInput.dirty || correoInput.touched)
+          "
+        >
+          Ingresá un correo válido.
+        </small>
+      </div>
+
+      <!-- CONTRASEÑA -->
+
+      <div class="campo">
+        <label>Contraseña</label>
+
+        <input
+          type="password"
+          required
+          [(ngModel)]="contrasena"
+          name="contrasena"
+          #contrasenaInput="ngModel"
+          placeholder="********"
+          [ngClass]="{
+            'is-invalid':
+              contrasenaInput.invalid &&
+              (contrasenaInput.dirty || contrasenaInput.touched),
+          }"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            contrasenaInput.invalid &&
+            (contrasenaInput.dirty || contrasenaInput.touched)
+          "
+        >
+          La contraseña es obligatoria.
+        </small>
+      </div>
+
+      <!-- BOTÓN -->
+
+      <button class="registro-btn" type="submit">Registrarse</button>
+
+      <!-- LOGIN -->
+
+      <div class="login-link">
+        ¿Ya tenés una cuenta?
+
+        <a (click)="redirigirALogin()"> Iniciar sesión </a>
+      </div>
+    </form>
+
+    <!-- ERROR -->
+
+    <div *ngIf="mensajeError" class="alerta">
+      {{ mensajeError }}
+    </div>
+  </div>
+</div>

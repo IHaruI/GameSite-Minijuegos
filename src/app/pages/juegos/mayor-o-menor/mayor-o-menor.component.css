@@ -1,0 +1,422 @@
+/*=========================
+      CONTENEDOR
+=========================*/
+
+.juego-mayor-menor {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 20px 0;
+  text-align: center;
+}
+
+/*=========================
+        ENCABEZADO
+=========================*/
+
+.header {
+  margin-bottom: 35px;
+}
+
+.header h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.descripcion {
+  margin: 0;
+  color: #cfcfcf;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+/*=========================
+        CARTA
+=========================*/
+
+.carta-container {
+  margin-bottom: 35px;
+}
+
+.carta-container .label {
+  display: block;
+  margin-bottom: 12px;
+  color: #c8c8c8;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+}
+
+.carta {
+  position: relative;
+  width: 130px;
+  height: 170px;
+  margin: 0 auto;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.04)
+  );
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.valor {
+  font-family: "Poppins", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: white;
+}
+
+.palo {
+  position: absolute;
+  font-size: 1.3rem;
+  color: white;
+  font-weight: bold;
+}
+
+.superior {
+  top: 12px;
+  left: 14px;
+}
+
+.inferior {
+  bottom: 12px;
+  right: 14px;
+  transform: rotate(180deg);
+}
+
+.rojo {
+  color: #ef4444;
+}
+
+/*=========================
+      BOTONES
+=========================*/
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.btn {
+  min-width: 150px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn:disabled {
+  background: #555;
+  color: #bdbdbd;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.mayor {
+  background: #22c55e;
+}
+
+.mayor:hover {
+  background: #16a34a;
+}
+
+.mayor:hover:not(:disabled) {
+  background: #16a34a;
+}
+
+.menor {
+  background: #ef4444;
+}
+
+.menor:hover {
+  background: #dc2626;
+}
+
+.menor:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+/*=========================
+      PUNTUACIÓN
+=========================*/
+
+.stats {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  min-width: 140px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat-card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c8c8c8;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+}
+
+.value {
+  color: #3b82f6;
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/*=========================
+      RESULTADO
+=========================*/
+
+.resultado {
+  margin-top: 30px;
+}
+
+.message {
+  margin-bottom: 22px;
+  color: #22c55e;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.reiniciar-btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  background: #3b82f6;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.reiniciar-btn:hover {
+  background: #2563eb;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(59, 130, 246, 0.35);
+}
+
+/*=========================
+          1024px
+=========================*/
+
+@media (max-width: 1024px) {
+  .juego-mayor-menor {
+    max-width: 600px;
+  }
+
+  .header h2 {
+    font-size: 1.8rem;
+  }
+
+  .descripcion {
+    font-size: 0.95rem;
+  }
+
+  .carta {
+    width: 120px;
+    height: 160px;
+  }
+
+  .valor {
+    font-size: 3rem;
+  }
+
+  .button-container {
+    gap: 16px;
+  }
+
+  .btn {
+    min-width: 140px;
+    padding: 13px 24px;
+  }
+
+  .stat-card {
+    min-width: 130px;
+    padding: 16px;
+  }
+
+  .value {
+    font-size: 1.8rem;
+  }
+}
+
+/*=========================
+          768px
+=========================*/
+
+@media (max-width: 768px) {
+  .juego-mayor-menor {
+    padding: 15px 0;
+  }
+
+  .header {
+    margin-bottom: 28px;
+  }
+
+  .header h2 {
+    font-size: 1.6rem;
+  }
+
+  .descripcion {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .carta-container {
+    margin-bottom: 28px;
+  }
+
+  .carta {
+    width: 110px;
+    height: 145px;
+  }
+
+  .valor {
+    font-size: 2.7rem;
+  }
+
+  .button-container {
+    gap: 14px;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: auto;
+    padding: 13px;
+  }
+
+  .stat-card {
+    min-width: 120px;
+  }
+
+  .message {
+    font-size: 1.2rem;
+  }
+
+  .reiniciar-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/*=========================
+          480px
+=========================*/
+
+@media (max-width: 480px) {
+  .header {
+    margin-bottom: 22px;
+  }
+
+  .header h2 {
+    font-size: 1.4rem;
+  }
+
+  .descripcion {
+    font-size: 0.85rem;
+  }
+
+  .carta-container {
+    margin-bottom: 24px;
+  }
+
+  .carta-container .label {
+    font-size: 0.85rem;
+  }
+
+  .carta {
+    width: 95px;
+    height: 130px;
+  }
+
+  .valor {
+    font-size: 2.3rem;
+  }
+
+  .palo {
+    font-size: 1rem;
+  }
+
+  .superior {
+    top: 10px;
+    left: 10px;
+  }
+
+  .inferior {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .button-container {
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 28px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 0.95rem;
+  }
+
+  .stat-card {
+    width: 100%;
+    max-width: 180px;
+    padding: 14px;
+  }
+
+  .stat-card .label {
+    font-size: 0.85rem;
+  }
+
+  .value {
+    font-size: 1.6rem;
+  }
+
+  .message {
+    font-size: 1.05rem;
+  }
+
+  .reiniciar-btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 0.95rem;
+  }
+}

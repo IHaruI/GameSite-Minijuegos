@@ -1,0 +1,84 @@
+<div class="juego-mayor-menor">
+  <!-- ENCABEZADO -->
+
+  <div class="header">
+    <h2>Mayor o Menor</h2>
+
+    <p class="descripcion">
+      ¿La siguiente carta será mayor o menor que la actual?
+    </p>
+  </div>
+
+  <!-- CARTA ACTUAL -->
+
+  <div class="carta-container">
+    <span class="label"> Carta actual </span>
+
+    <div class="carta">
+      <span
+        class="palo superior"
+        [class.rojo]="cartaActual.palo === '♥' || cartaActual.palo === '♦'"
+      >
+        {{ cartaActual.palo }}
+      </span>
+
+      <span
+        class="valor"
+        [class.rojo]="cartaActual.palo === '♥' || cartaActual.palo === '♦'"
+      >
+        {{ cartaActual.simbolo }}
+      </span>
+
+      <span
+        class="palo inferior"
+        [class.rojo]="cartaActual.palo === '♥' || cartaActual.palo === '♦'"
+      >
+        {{ cartaActual.palo }}
+      </span>
+    </div>
+  </div>
+
+  <!-- BOTONES -->
+
+  <div class="button-container">
+    <button
+      class="btn mayor"
+      (click)="adivinar(true)"
+      [disabled]="juegoTerminado"
+    >
+      Mayor ↑
+    </button>
+
+    <button
+      class="btn menor"
+      (click)="adivinar(false)"
+      [disabled]="juegoTerminado"
+    >
+      Menor ↓
+    </button>
+  </div>
+
+  <!-- PUNTUACIÓN -->
+
+  <div class="stats">
+    <div class="stat-card">
+      <span class="label">Puntuación</span>
+
+      <span class="value">
+        {{ puntuacion }}
+      </span>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+
+  <div class="resultado" *ngIf="juegoTerminado">
+    <p class="message">
+      {{ mensajeResultado }}
+    </p>
+
+    <button class="reiniciar-btn" (click)="reiniciarJuego()">
+      Jugar nuevamente
+    </button>
+  </div>
+</div>

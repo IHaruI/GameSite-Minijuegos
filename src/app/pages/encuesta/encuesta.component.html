@@ -1,0 +1,241 @@
+<form
+  [formGroup]="encuestaForm"
+  (ngSubmit)="enviarEncuesta()"
+  class="encuesta-form"
+>
+  <!-- ENCABEZADO -->
+
+  <div class="header">
+    <h2>Encuesta</h2>
+
+    <p class="descripcion">
+      Contanos qué te parecieron los juegos y ayudanos a mejorar la experiencia.
+    </p>
+  </div>
+
+  <!-- DATOS PERSONALES -->
+
+  <div class="card">
+    <h3>Datos personales</h3>
+
+    <div class="grid-2">
+      <div class="campo">
+        <label>Nombre</label>
+
+        <input
+          type="text"
+          formControlName="nombre"
+          placeholder="Ingresá tu nombre"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            encuestaForm.get('nombre')?.invalid &&
+            encuestaForm.get('nombre')?.touched
+          "
+        >
+          El nombre es obligatorio.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label>Apellido</label>
+
+        <input
+          type="text"
+          formControlName="apellido"
+          placeholder="Ingresá tu apellido"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            encuestaForm.get('apellido')?.invalid &&
+            encuestaForm.get('apellido')?.touched
+          "
+        >
+          El apellido es obligatorio.
+        </small>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="campo">
+        <label>Edad</label>
+
+        <input type="number" formControlName="edad" placeholder="18 - 99" />
+
+        <small
+          class="error"
+          *ngIf="
+            encuestaForm.get('edad')?.invalid &&
+            encuestaForm.get('edad')?.touched
+          "
+        >
+          Debe ser entre 18 y 99 años.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label>Teléfono</label>
+
+        <input
+          type="text"
+          formControlName="telefono"
+          placeholder="Solo números"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            encuestaForm.get('telefono')?.invalid &&
+            encuestaForm.get('telefono')?.touched
+          "
+        >
+          Máximo 10 números.
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREGUNTAS -->
+
+  <div class="card" formGroupName="preguntas">
+    <h3>Sobre los juegos</h3>
+
+    <!-- FAVORITO -->
+
+    <div class="pregunta">
+      <label class="titulo-pregunta"> ¿Cuál fue tu juego favorito? </label>
+
+      <div class="opciones-radio">
+        <label>
+          <input type="radio" formControlName="pregunta1" value="Ahorcado" />
+          Ahorcado
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            formControlName="pregunta1"
+            value="Mayor o Menor"
+          />
+          Mayor o Menor
+        </label>
+
+        <label>
+          <input type="radio" formControlName="pregunta1" value="Preguntados" />
+          Preguntados
+        </label>
+
+        <label>
+          <input type="radio" formControlName="pregunta1" value="Memoria" />
+          Memoria
+        </label>
+      </div>
+
+      <small
+        class="error"
+        *ngIf="
+          encuestaForm.get('preguntas.pregunta1')?.invalid &&
+          encuestaForm.get('preguntas.pregunta1')?.touched
+        "
+      >
+        Seleccioná una opción.
+      </small>
+    </div>
+
+    <!-- GÉNEROS -->
+
+    <div class="pregunta">
+      <label class="titulo-pregunta"> ¿Qué géneros preferís? </label>
+
+      <div class="opciones-check" formArrayName="pregunta2">
+        <label>
+          <input
+            type="checkbox"
+            value="Palabras"
+            (change)="onCheckboxChange($event)"
+          />
+          Palabras
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            value="Matemáticas"
+            (change)="onCheckboxChange($event)"
+          />
+          Matemáticas
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            value="Lógica"
+            (change)="onCheckboxChange($event)"
+          />
+          Lógica
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            value="Trivia"
+            (change)="onCheckboxChange($event)"
+          />
+          Trivia
+        </label>
+      </div>
+
+      <small
+        class="error"
+        *ngIf="
+          encuestaForm.get('preguntas.pregunta2')?.invalid &&
+          encuestaForm.get('preguntas.pregunta2')?.touched
+        "
+      >
+        Elegí al menos un género.
+      </small>
+    </div>
+
+    <!-- PREGUNTA ABIERTA -->
+
+    <div class="pregunta">
+      <label class="titulo-pregunta">
+        ¿Qué tipo de juegos disfrutás más?
+      </label>
+
+      <input
+        type="text"
+        formControlName="pregunta3"
+        placeholder="Escribí tu respuesta..."
+      />
+
+      <small
+        class="error"
+        *ngIf="
+          encuestaForm.get('preguntas.pregunta3')?.invalid &&
+          encuestaForm.get('preguntas.pregunta3')?.touched
+        "
+      >
+        Esta respuesta es obligatoria.
+      </small>
+    </div>
+  </div>
+
+  <!-- BOTÓN -->
+
+  <button class="enviar-btn" type="submit" [disabled]="encuestaForm.invalid">
+    Enviar encuesta
+  </button>
+
+  <div class="mensaje-exito" *ngIf="mensajeExito">
+    {{ mensajeExito }}
+  </div>
+
+  <div class="mensaje-error" *ngIf="mensajeError">
+    {{ mensajeError }}
+  </div>
+</form>

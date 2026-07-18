@@ -1,0 +1,113 @@
+<div class="login-container">
+  <!-- ENCABEZADO -->
+
+  <div class="header">
+    <h2>Iniciar sesión</h2>
+
+    <p class="descripcion">
+      Ingresá con tu cuenta para jugar y registrar tus puntajes.
+    </p>
+  </div>
+
+  <!-- TARJETA -->
+
+  <div class="login-card">
+    <form (ngSubmit)="iniciarSesion()" #formularioLogin="ngForm">
+      <!-- CORREO -->
+
+      <div class="campo">
+        <label>Correo electrónico</label>
+
+        <input
+          type="email"
+          required
+          [(ngModel)]="correoElectronico"
+          name="correoElectronico"
+          #correoInput="ngModel"
+          placeholder="ejemplo@gmail.com"
+          [ngClass]="{
+            'is-invalid':
+              correoInput.invalid && (correoInput.dirty || correoInput.touched),
+          }"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            correoInput.invalid && (correoInput.dirty || correoInput.touched)
+          "
+        >
+          Ingresá un correo válido.
+        </small>
+      </div>
+
+      <!-- CONTRASEÑA -->
+
+      <div class="campo">
+        <label>Contraseña</label>
+
+        <input
+          type="password"
+          required
+          [(ngModel)]="contrasena"
+          name="contrasena"
+          #contrasenaInput="ngModel"
+          placeholder="********"
+          [ngClass]="{
+            'is-invalid':
+              contrasenaInput.invalid &&
+              (contrasenaInput.dirty || contrasenaInput.touched),
+          }"
+        />
+
+        <small
+          class="error"
+          *ngIf="
+            contrasenaInput.invalid &&
+            (contrasenaInput.dirty || contrasenaInput.touched)
+          "
+        >
+          La contraseña es obligatoria.
+        </small>
+      </div>
+
+      <!-- BOTÓN -->
+
+      <button class="login-btn" type="submit">Iniciar sesión</button>
+
+      <!-- REGISTRO -->
+
+      <div class="signup">
+        ¿No tenés una cuenta?
+
+        <a (click)="redirigirARegistro()"> Registrate </a>
+      </div>
+    </form>
+
+    <!-- ERROR -->
+
+    <div *ngIf="mensajeError" class="alerta">
+      {{ mensajeError }}
+    </div>
+  </div>
+
+  <!-- ACCESO RÁPIDO -->
+
+  <div class="quick-card">
+    <h3>Acceso rápido</h3>
+
+    <div class="quick-buttons">
+      <button (click)="accesoRapido('catali@gmail.com', '123456')">
+        Usuario 1
+      </button>
+
+      <button (click)="accesoRapido('valenTino@gmail.com', '654321')">
+        Usuario 2
+      </button>
+
+      <button (click)="accesoRapido('joaco@gmail.com', '098765')">
+        Usuario 3
+      </button>
+    </div>
+  </div>
+</div>

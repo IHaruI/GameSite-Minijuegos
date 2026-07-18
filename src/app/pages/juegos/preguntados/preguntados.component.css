@@ -1,0 +1,297 @@
+/*=========================
+        CONTENEDOR
+=========================*/
+
+.juego-preguntados {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/*=========================
+        ENCABEZADO
+=========================*/
+
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.header h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.descripcion {
+  margin: 0;
+  color: #cfcfcf;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+/*=========================
+        LOADER
+=========================*/
+
+.loader {
+  text-align: center;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.1rem;
+  padding: 35px 0;
+}
+
+/*=========================
+        PREGUNTA
+=========================*/
+
+.pregunta-container {
+  text-align: center;
+}
+
+.contador {
+  display: inline-block;
+  margin-bottom: 25px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #d4d4d4;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.pregunta {
+  margin: 0 auto 35px;
+  max-width: 700px;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/*=========================
+        OPCIONES
+=========================*/
+
+.opciones {
+  display: grid;
+  gap: 16px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.opcion-btn {
+  width: 100%;
+  padding: 16px 22px;
+  border: none;
+  border-radius: 14px;
+  background: #3b82f6;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.opcion-btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(59, 130, 246, 0.35);
+}
+
+.opcion-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/*=========================
+        RESULTADO
+=========================*/
+
+.resultado {
+  margin-top: 30px;
+  color: #facc15;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/*=========================
+        FINAL
+=========================*/
+
+.final {
+  text-align: center;
+  padding: 30px 0;
+}
+
+.final h2 {
+  margin-bottom: 15px;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+}
+
+.final p {
+  color: #d4d4d4;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+}
+
+/*=========================
+          1024px
+=========================*/
+
+@media (max-width: 1024px) {
+  .juego-preguntados {
+    max-width: 700px;
+  }
+
+  .header h2 {
+    font-size: 1.8rem;
+  }
+
+  .descripcion {
+    font-size: 0.95rem;
+  }
+
+  .pregunta {
+    font-size: 1.8rem;
+    max-width: 620px;
+  }
+
+  .opciones {
+    max-width: 600px;
+  }
+
+  .opcion-btn {
+    padding: 15px 20px;
+    font-size: 0.95rem;
+  }
+
+  .value {
+    font-size: 1.8rem;
+  }
+}
+
+/*=========================
+          768px
+=========================*/
+
+@media (max-width: 768px) {
+  .juego-preguntados {
+    padding: 15px 0;
+  }
+
+  .header {
+    margin-bottom: 28px;
+  }
+
+  .header h2 {
+    font-size: 1.6rem;
+  }
+
+  .descripcion {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .contador {
+    font-size: 0.9rem;
+    padding: 9px 16px;
+  }
+
+  .pregunta {
+    font-size: 1.5rem;
+    margin-bottom: 28px;
+  }
+
+  .opciones {
+    gap: 14px;
+  }
+
+  .opcion-btn {
+    padding: 14px 18px;
+    font-size: 0.95rem;
+  }
+
+  .resultado {
+    font-size: 1.1rem;
+  }
+
+  .final h2 {
+    font-size: 1.6rem;
+  }
+
+  .final p {
+    font-size: 0.95rem;
+  }
+}
+
+/*=========================
+          480px
+=========================*/
+
+@media (max-width: 480px) {
+  .header {
+    margin-bottom: 22px;
+  }
+
+  .header h2 {
+    font-size: 1.4rem;
+  }
+
+  .descripcion {
+    font-size: 0.85rem;
+  }
+
+  .loader {
+    font-size: 1rem;
+  }
+
+  .contador {
+    width: 100%;
+    max-width: 220px;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+  }
+
+  .pregunta {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .opciones {
+    gap: 12px;
+  }
+
+  .opcion-btn {
+    padding: 13px;
+    font-size: 0.9rem;
+  }
+
+  .resultado {
+    font-size: 1rem;
+    margin-top: 24px;
+  }
+
+  .final {
+    padding: 24px 0;
+  }
+
+  .final h2 {
+    font-size: 1.4rem;
+  }
+
+  .final p {
+    font-size: 0.9rem;
+  }
+}

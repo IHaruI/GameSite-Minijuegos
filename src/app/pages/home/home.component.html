@@ -1,0 +1,67 @@
+<section class="banner">
+  <div class="content">
+    <!-- USUARIO -->
+
+    <section *ngIf="isLoggedIn" class="user-info">
+      <div class="user-data">
+        <span class="user-label">Conectado como</span>
+
+        <h3>{{ usuario?.displayName || usuario?.email }}</h3>
+      </div>
+
+      <button (click)="logout()">Cerrar sesión</button>
+    </section>
+
+    <h1>Bienvenidos a GameSite</h1>
+
+    <h4>
+      Elegí entre cuatro minijuegos y poné a prueba tu memoria, conocimientos y
+      rapidez. ¿Estás listo para conseguir la mejor puntuación?
+    </h4>
+
+    <button (click)="router.navigate(['/encuesta'])" class="encuesta">
+      Ir a Encuesta
+    </button>
+
+    <div class="button-container">
+      <button class="btn game-button" (click)="seleccionarJuego(1)">
+        Ahorcado
+      </button>
+
+      <button class="btn list-button" (click)="seleccionarJuego(2)">
+        Mayor o Menor
+      </button>
+
+      <button class="btn profile-button" (click)="seleccionarJuego(3)">
+        Preguntados
+      </button>
+
+      <button class="btn new-game-button" (click)="seleccionarJuego(4)">
+        Memoriza
+      </button>
+    </div>
+
+    <div class="game-area" *ngIf="juegoSeleccionado">
+      <app-ahorcado *ngIf="juegoSeleccionado === 1"></app-ahorcado>
+
+      <app-mayor-o-menor *ngIf="juegoSeleccionado === 2"></app-mayor-o-menor>
+
+      <app-preguntados *ngIf="juegoSeleccionado === 3"></app-preguntados>
+
+      <app-memoria-numeros *ngIf="juegoSeleccionado === 4">
+      </app-memoria-numeros>
+    </div>
+
+    <!-- CHAT -->
+
+    <section class="chat-section">
+      <h2>Chat Global</h2>
+
+      <p>
+        Compartí tus puntajes, hablá con otros jugadores o simplemente saludá.
+      </p>
+
+      <app-chat></app-chat>
+    </section>
+  </div>
+</section>
